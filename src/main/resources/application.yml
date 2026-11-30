@@ -4,7 +4,7 @@ server:
 spring:
   kafka:
     # La aplicación Java se ejecuta localmente en VS Code; Kafka broker expone localhost:9092.
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:9092}
     consumer:
       group-id: signos-vitales
       auto-offset-reset: earliest
@@ -21,7 +21,7 @@ spring:
 notificacion:
   service:
     # Kafka app local -> Notification Service local.
-    base-url: ${NOTIFICACION_SERVICE_URL:http://localhost:8089}
+    base-url: ${NOTIFICACION_SERVICE_URL:http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:8089}
 
 logging:
   level:

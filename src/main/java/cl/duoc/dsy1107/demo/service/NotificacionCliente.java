@@ -19,7 +19,7 @@ public class NotificacionCliente {
     private final RestClient correoClient;
 
     public NotificacionCliente(RestClient.Builder builder,
-                               @Value("${notificacion.service.base-url:http://localhost:8089}") String baseUrl) {
+                               @Value("${notificacion.service.base-url:http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:8089}") String baseUrl) {
         this.correoClient = builder.baseUrl(baseUrl).build();
         log.info("[NOTIFICACION-CONFIG] baseUrl={}", baseUrl);
     }

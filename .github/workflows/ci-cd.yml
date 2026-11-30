@@ -95,12 +95,12 @@ jobs:
       - name: Start Kafka and Zookeeper
         run: docker compose up -d zookeeper kafka kafka-ui
         env:
-          KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+          KAFKA_BOOTSTRAP_SERVERS: http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:9092
 
       - name: Wait for Kafka to be ready
         run: |
           for i in {1..30}; do
-            if docker exec kafka kafka-topics --list --bootstrap-server localhost:9092 > /dev/null 2>&1; then
+            if docker exec kafka kafka-topics --list --bootstrap-server http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:9092 > /dev/null 2>&1; then
               echo "Kafka is ready"
               break
             fi
@@ -109,10 +109,10 @@ jobs:
           done
 
       - name: Run Kafka microservice integration test
-        run: ./mvnw --batch-mode spring-boot:run -Dspring-boot.run.arguments="--spring.kafka.bootstrap-servers=localhost:9092" &
+        run: ./mvnw --batch-mode spring-boot:run -Dspring-boot.run.arguments="--spring.kafka.bootstrap-servers=http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:9092" &
         timeout-minutes: 5
         env:
-          SPRING_KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+          SPRING_KAFKA_BOOTSTRAP_SERVERS: http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:9092
 
       - name: Stop Kafka services
         if: always()

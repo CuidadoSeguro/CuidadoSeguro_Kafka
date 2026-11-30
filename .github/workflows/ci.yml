@@ -35,7 +35,7 @@ jobs:
         env:
           KAFKA_BROKER_ID: 1
           KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-          KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+          KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:9092
           KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
           KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
           KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
@@ -92,7 +92,7 @@ jobs:
         env:
           KAFKA_BROKER_ID: 1
           KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-          KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+          KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:9092
           KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
           KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
           KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
@@ -129,7 +129,7 @@ jobs:
       - name: Esperar a que el microservicio responda
         run: |
           for i in $(seq 1 30); do
-            if curl -sf http://localhost:8888/pedidos >/dev/null 2>&1; then
+            if curl -sf http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:8888/pedidos >/dev/null 2>&1; then
               echo "Microservicio listo"; exit 0
             fi
             sleep 2
@@ -138,7 +138,7 @@ jobs:
 
       - name: Probar endpoint POST /pedidos
         run: |
-          RESPUESTA=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost:8888/pedidos \
+          RESPUESTA=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:8888/pedidos \
             -H "Content-Type: application/json" \
             -d '{"cliente":"CI","monto":100}')
           if [ "$RESPUESTA" != "200" ] && [ "$RESPUESTA" != "201" ]; then
