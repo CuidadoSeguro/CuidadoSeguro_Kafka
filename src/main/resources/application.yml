@@ -21,7 +21,7 @@ spring:
 
 notificacion:
   service:
-    base-url: ${NOTIFICACION_SERVICE_URL:http://localhost:8089}
+    base-url: ${NOTIFICACION_SERVICE_URL:http://cuidado-seguro-alb-841276808.us-east-1.elb.amazonaws.com:8089}
 
 logging:
   level:
