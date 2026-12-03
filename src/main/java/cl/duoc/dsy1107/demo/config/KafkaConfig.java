@@ -11,6 +11,9 @@ public class KafkaConfig {
 
     @Bean
     NewTopic signosVitales() {
-        return TopicBuilder.name(TOPIC_SIGNOS_VITALES).partitions(3).replicas(1).build();
+        return TopicBuilder.name(TOPIC_SIGNOS_VITALES)
+                .partitions(3)
+                .replicas(3)
+                .build();
     }
 }
